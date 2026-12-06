@@ -1,17 +1,20 @@
 # Domain-Driven Cloud Native Microservice
 
 ## Overview
+
 This document outlines the architecture and implementation guidelines for building a production-ready, domain-driven cloud native microservice using modern Java technologies and best practices.
 
 ## Technology Stack
 
 ### Core Technologies
+
 - **Java 25**: Latest LTS features including virtual threads, pattern matching, and structured concurrency
 - **Spring Boot 4.0+**: Application framework with Spring Framework 7
 - **Spring Cloud**: Microservices patterns and distributed system support
 - **OpenTelemetry**: Unified observability (traces, metrics, logs)
 
 ### Architecture Patterns
+
 - **Domain-Driven Design (DDD)**: Strategic and tactical patterns
 - **Hexagonal Architecture**: Ports and adapters for clean separation
 - **Event-Driven Architecture**: Asynchronous communication where appropriate
@@ -19,7 +22,7 @@ This document outlines the architecture and implementation guidelines for buildi
 
 ## Project Structure
 
-```
+```text
 src/main/java/
 ├── domain/             # Core business logic (no framework dependencies)
 │   ├── model/          # Entities, Value Objects, Aggregates
@@ -45,11 +48,13 @@ src/main/java/
 ### 1. Domain-Driven Design Implementation
 
 #### Bounded Contexts
+
 - Clearly define bounded contexts with ubiquitous language
 - Each microservice represents one bounded context
 - Use context mapping for inter-service relationships
 
 #### Aggregates and Entities
+
 ```java
 @Entity
 public class Order {
@@ -71,6 +76,7 @@ public class Order {
 ```
 
 #### Value Objects
+
 ```java
 public record OrderId(UUID value) {
     public OrderId {
@@ -80,6 +86,7 @@ public record OrderId(UUID value) {
 ```
 
 #### Domain Events
+
 ```java
 public record OrderCreated(
     OrderId orderId,
@@ -91,6 +98,7 @@ public record OrderCreated(
 ### 2. Spring Framework 7 Configuration
 
 #### Application Configuration
+
 ```java
 @SpringBootApplication
 @EnableCaching
@@ -104,6 +112,7 @@ public class MicroserviceApplication {
 ```
 
 #### Dependency Injection with Hexagonal Architecture
+
 ```java
 @Configuration
 public class ApplicationConfig {
@@ -122,6 +131,7 @@ public class ApplicationConfig {
 ### 3. Observability with OpenTelemetry
 
 #### Configuration
+
 ```yaml
 # application.yml
 management:
@@ -152,6 +162,7 @@ management:
 ```
 
 #### Custom Instrumentation
+
 ```java
 @Service
 public class OrderServiceImpl {
@@ -189,6 +200,7 @@ public class OrderServiceImpl {
 ```
 
 #### Structured Logging
+
 ```java
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -210,6 +222,7 @@ public class OrderProcessor {
 ### 4. Caching Strategy
 
 #### Multi-Level Caching
+
 ```java
 @Configuration
 @EnableCaching
@@ -236,6 +249,7 @@ public class CacheConfig {
 ```
 
 #### Cache Usage
+
 ```java
 @Service
 public class ProductService {
@@ -264,6 +278,7 @@ public class ProductService {
 ### 5. High Availability (HA)
 
 #### Database Configuration
+
 ```yaml
 spring:
   datasource:
@@ -286,6 +301,7 @@ spring:
 ```
 
 #### Health Checks
+
 ```java
 @Component
 public class CustomHealthIndicator implements HealthIndicator {
@@ -313,6 +329,7 @@ public class CustomHealthIndicator implements HealthIndicator {
 ```
 
 #### Graceful Shutdown
+
 ```yaml
 server:
   shutdown: graceful
@@ -325,12 +342,14 @@ spring:
 ### 6. Scaling Strategy
 
 #### Horizontal Scaling
+
 - Stateless service design
 - Externalized session management (Redis)
 - Distributed caching
 - Load balancing ready
 
 #### Resource Configuration
+
 ```yaml
 # Kubernetes deployment
 apiVersion: apps/v1
@@ -353,6 +372,7 @@ spec:
 ```
 
 #### Auto-scaling
+
 ```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -383,6 +403,7 @@ spec:
 ### 7. Circuit Breakers and Resilience
 
 #### Resilience4j Configuration
+
 ```java
 @Configuration
 public class ResilienceConfig {
@@ -409,6 +430,7 @@ public class ResilienceConfig {
 ```
 
 #### Usage Example
+
 ```java
 @Service
 public class ExternalPaymentService {
@@ -431,6 +453,7 @@ public class ExternalPaymentService {
 ```
 
 #### Bulkhead Pattern
+
 ```java
 @Configuration
 public class BulkheadConfig {
@@ -449,6 +472,7 @@ public class BulkheadConfig {
 ### 8. Automated Testing
 
 #### Unit Tests
+
 ```java
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
@@ -485,6 +509,7 @@ class OrderServiceTest {
 ```
 
 #### Integration Tests
+
 ```java
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Testcontainers
@@ -522,6 +547,7 @@ class OrderIntegrationTest {
 ```
 
 #### Contract Tests
+
 ```java
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestDocs
@@ -551,6 +577,7 @@ class OrderApiContractTest {
 ```
 
 #### Performance Tests
+
 ```java
 @SpringBootTest
 class OrderPerformanceTest {
@@ -569,6 +596,7 @@ class OrderPerformanceTest {
 ### 9. Deployment
 
 #### Docker Configuration
+
 ```dockerfile
 # Dockerfile
 FROM eclipse-temurin:25-jdk-alpine AS builder
@@ -599,6 +627,7 @@ ENTRYPOINT ["java", \
 ```
 
 #### Kubernetes Deployment
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -663,6 +692,7 @@ spec:
 ```
 
 #### CI/CD Pipeline (GitHub Actions)
+
 ```yaml
 name: CI/CD Pipeline
 
@@ -763,6 +793,7 @@ jobs:
 ### 10. Security
 
 #### Security Configuration
+
 ```java
 @Configuration
 @EnableWebSecurity
@@ -795,6 +826,7 @@ public class SecurityConfig {
 ```
 
 #### OWASP Dependency Check
+
 ```gradle
 // build.gradle
 plugins {
@@ -811,6 +843,7 @@ dependencyCheck {
 ```
 
 #### Security Tests
+
 ```java
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -847,6 +880,7 @@ class SecurityTest {
 ## Observability Dashboard
 
 ### Metrics to Monitor
+
 1. **Application Metrics**
    - Request rate, latency percentiles (p50, p95, p99)
    - Error rate by endpoint
@@ -866,6 +900,7 @@ class SecurityTest {
    - Pod restart count
 
 ### Alerting Rules
+
 ```yaml
 # alerts.yml
 groups:
@@ -888,6 +923,7 @@ groups:
 ## Performance Optimization
 
 ### JVM Tuning
+
 ```bash
 JAVA_OPTS="-XX:+UseZGC \
   -XX:+UseContainerSupport \
@@ -899,12 +935,14 @@ JAVA_OPTS="-XX:+UseZGC \
 ```
 
 ### Database Optimization
+
 - Connection pooling (HikariCP)
 - Query optimization with indexes
 - Read replicas for scaling reads
 - Database-level caching
 
 ### Virtual Threads (Java 21+)
+
 ```java
 @Configuration
 public class AsyncConfig {
@@ -938,6 +976,7 @@ public class AsyncConfig {
 
 
 ### Dependencies (build.gradle)
+
 ```gradle
 plugins {
     id 'java'
@@ -1086,6 +1125,7 @@ sonar {
 
 
 ### Dependencies (build.gradle) 2 CHECK
+
 ```gradle
 plugins {
     id 'java'
@@ -1234,6 +1274,7 @@ sonar {
 ## Conclusion
 
 This architecture provides a solid foundation for building production-ready, cloud-native microservices with:
+
 - Clean domain-driven design
 - Comprehensive observability
 - High availability and scalability

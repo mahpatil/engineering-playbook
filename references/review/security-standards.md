@@ -7,12 +7,14 @@ Comprehensive security standards for cloud-native applications.
 ## Zero Trust Principles
 
 ### Core Tenets
+
 1. **Never trust, always verify** - Authenticate every request
 2. **Assume breach** - Design as if perimeter is already compromised
 3. **Least privilege** - Minimum access necessary for function
 4. **Micro-segmentation** - Isolate workloads and data
 
 ### Implementation Requirements
+
 - mTLS for all service-to-service communication
 - Token-based authentication for all APIs
 - Network policies restricting pod communication
@@ -23,6 +25,7 @@ Comprehensive security standards for cloud-native applications.
 ## Authentication & Authorization
 
 ### OAuth2/JWT Configuration
+
 ```java
 @Configuration
 @EnableWebSecurity
@@ -69,6 +72,7 @@ public class SecurityConfig {
 ```
 
 ### Method-Level Security
+
 ```java
 @Service
 public class OrderService {
@@ -95,12 +99,14 @@ public class OrderService {
 ## Secrets Management
 
 ### Principles
+
 - Never hardcode secrets in code or configuration
 - Use external secret management (Vault, GCP Secret Manager)
 - Automatic rotation for all secrets
 - Audit logging for secret access
 
 ### GCP Secret Manager Integration
+
 ```java
 @Configuration
 public class SecretConfig {
@@ -111,6 +117,7 @@ public class SecretConfig {
 ```
 
 ### Kubernetes External Secrets
+
 ```yaml
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
@@ -130,6 +137,7 @@ spec:
 ```
 
 ### Secret Rotation
+
 - Database credentials: 90-day rotation
 - API keys: 180-day rotation
 - Service account keys: 365-day rotation
@@ -140,6 +148,7 @@ spec:
 ## Service-to-Service Security
 
 ### mTLS Configuration
+
 ```yaml
 # Istio PeerAuthentication
 apiVersion: security.istio.io/v1beta1
@@ -171,6 +180,7 @@ spec:
 ```
 
 ### Service Identity
+
 - Each service has unique identity (ServiceAccount)
 - Identity verified via mTLS certificates
 - Authorization based on service identity
@@ -180,6 +190,7 @@ spec:
 ## Input Validation
 
 ### API Input Validation
+
 ```java
 public record CreateOrderRequest(
     @NotNull(message = "Customer ID is required")
@@ -209,6 +220,7 @@ public class OrderController {
 ```
 
 ### SQL Injection Prevention
+
 - Always use parameterized queries
 - Never concatenate user input into SQL
 - Use JPA/Hibernate with proper entity mapping
@@ -227,6 +239,7 @@ List<Order> findByCustomerId(@Param("customerId") UUID customerId);
 ## Supply Chain Security
 
 ### Dependency Scanning
+
 ```gradle
 plugins {
     id 'org.owasp.dependencycheck' version '9.0.0'
@@ -242,6 +255,7 @@ dependencyCheck {
 ```
 
 ### Container Image Scanning
+
 ```yaml
 # GitHub Actions
 - name: Trivy Container Scan
@@ -255,11 +269,13 @@ dependencyCheck {
 ```
 
 ### SBOM Generation
+
 - Generate Software Bill of Materials for all releases
 - Include in container image labels
 - Store in artifact registry
 
 ### Image Signing
+
 ```bash
 # Sign with Cosign
 cosign sign --key cosign.key ${IMAGE}
@@ -273,6 +289,7 @@ cosign verify --key cosign.pub ${IMAGE}
 ## Compliance & Governance
 
 ### Policy-as-Code (OPA/Kyverno)
+
 ```yaml
 # Kyverno policy: require resource limits
 apiVersion: kyverno.io/v1
@@ -299,6 +316,7 @@ spec:
 ```
 
 ### Audit Logging
+
 ```java
 @Aspect
 @Component
@@ -325,6 +343,7 @@ public class AuditAspect {
 ```
 
 ### Data Classification
+
 | Classification | Examples | Handling |
 |----------------|----------|----------|
 | Public | Marketing content | No restrictions |
@@ -337,6 +356,7 @@ public class AuditAspect {
 ## Security Testing
 
 ### SAST (Static Analysis)
+
 ```yaml
 # SonarQube in CI
 - name: SonarQube Scan
@@ -347,11 +367,13 @@ public class AuditAspect {
 ```
 
 ### DAST (Dynamic Analysis)
+
 - OWASP ZAP for API security testing
 - Run against staging environment
 - Include in release gate
 
 ### Security Test Examples
+
 ```java
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -394,6 +416,7 @@ class SecurityTest {
 ## Security Headers
 
 ### Required Headers
+
 ```yaml
 # Response headers
 Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -405,6 +428,7 @@ Permissions-Policy: geolocation=(), microphone=()
 ```
 
 ### CORS Configuration
+
 ```java
 @Configuration
 public class CorsConfig {

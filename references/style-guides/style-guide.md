@@ -1,33 +1,37 @@
-Title: Project Style Guide
+# Project Style Guide
 
 Purpose
 Define consistent coding standards for Java and Python across formatting, naming, documentation, and code examples to ensure readability and maintainability.
 
-2. Scope
+1. Scope
 Applies to all source code, tests, scripts, build files, and documentation in this repository.
 
-3. Global conventions
+2. Global conventions
+
 - Comments: Prefer clear, actionable comments; avoid restating code. Explain intent, assumptions, and invariants.
 - Logging: Use structured, leveled logging; no secrets or PII in logs. Include correlation IDs where available.
 - Error handling: Fail fast on unrecoverable errors; wrap and preserve root causes; emit actionable messages.
 
-4. Formatting
+1. Formatting
+
 - Whitespace: No trailing spaces; Unix line endings; final newline in files.
 - Line length: Target 100–120 chars; wrap thoughtfully.
 - Imports: Group and sort; avoid unused; prefer explicit imports over wildcards.
 
-5. Naming
+1. Naming
+
 - Files/Modules: Lowercase with hyphens or underscores; descriptive and concise.
 - Classes/Types: PascalCase; nouns.
 - Methods/Functions: camelCase; verbs.
 - Constants: UPPER_SNAKE_CASE.
 - Variables: camelCase; meaningful context.
 
-6. Documentation
+1. Documentation
+
 - Doc comments: Required on public APIs; include purpose, parameters, returns, exceptions, and examples.
 - Readmes: Each module should have a README covering purpose, usage, and integration points.
 
-7. Java-specific
+1. Java-specific
 
 - Language level: Java 21.
 - Formatting: Use Spotless/Google Java Format; Checkstyle for rules.
@@ -35,6 +39,7 @@ Applies to all source code, tests, scripts, build files, and documentation in th
 - Collections/streams: Prefer immutable views; avoid overly complex stream chains; consider readability.
 - Exceptions: Checked for recoverable conditions; unchecked for programmer errors; custom exceptions per domain.
 - Javadoc example:
+
 ```java
 /**
  * Calculates discounted price for an order.
@@ -46,13 +51,14 @@ Applies to all source code, tests, scripts, build files, and documentation in th
 public Money price(Order order) { ... }
 ```
 
-8. Python-specific
+1. Python-specific
 
 - Version: Python 3.12.
 - Formatting: Black (line length 100), isort, ruff; mypy for types.
 - Types: Mandatory type hints on public functions/classes; `from __future__ import annotations`.
 - Errors: Raise specific exceptions; do not use bare `except`; include context.
 - Docstrings (Google style):
+
 ```python
 def price(order: Order) -> Money:
     """Calculate discounted price for an order.
@@ -67,14 +73,19 @@ def price(order: Order) -> Money:
         PricingError: If pricing rules cannot be applied.
     """
 ```
+
 Async: Use `asyncio` for concurrent IO; no blocking calls in async functions.
 
-9. Examples
+1. Examples
+
 - Java logging:
+
 ```java
 log.info("Processing request {}", requestId);
 ```
+
 - Python logging:
+
 ```python
 logger.info("processing request %s", request_id)
 ```
@@ -86,11 +97,13 @@ logger.info("processing request %s", request_id)
 ### 1. Domain-Driven Design Implementation
 
 #### Bounded Contexts
+
 - Clearly define bounded contexts with ubiquitous language
 - Each microservice represents one bounded context
 - Use context mapping for inter-service relationships
 
 #### Aggregates and Entities
+
 ```java
 @Entity
 public class Order {
@@ -112,6 +125,7 @@ public class Order {
 ```
 
 #### Value Objects
+
 ```java
 public record OrderId(UUID value) {
     public OrderId {
@@ -121,6 +135,7 @@ public record OrderId(UUID value) {
 ```
 
 #### Domain Events
+
 ```java
 public record OrderCreated(
     OrderId orderId,
@@ -132,6 +147,7 @@ public record OrderCreated(
 ### 2. Spring Framework 7 Configuration
 
 #### Application Configuration
+
 ```java
 @SpringBootApplication
 @EnableCaching
@@ -145,6 +161,7 @@ public class MicroserviceApplication {
 ```
 
 #### Dependency Injection with Hexagonal Architecture
+
 ```java
 @Configuration
 public class ApplicationConfig {
@@ -163,6 +180,7 @@ public class ApplicationConfig {
 ### 3. Observability with OpenTelemetry
 
 #### Configuration
+
 ```yaml
 # application.yml
 management:
@@ -193,6 +211,7 @@ management:
 ```
 
 #### Custom Instrumentation
+
 ```java
 @Service
 public class OrderServiceImpl {
@@ -230,6 +249,7 @@ public class OrderServiceImpl {
 ```
 
 #### Structured Logging
+
 ```java
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -251,6 +271,7 @@ public class OrderProcessor {
 ### 4. Caching Strategy
 
 #### Multi-Level Caching
+
 ```java
 @Configuration
 @EnableCaching
@@ -277,6 +298,7 @@ public class CacheConfig {
 ```
 
 #### Cache Usage
+
 ```java
 @Service
 public class ProductService {
@@ -305,6 +327,7 @@ public class ProductService {
 ### 5. High Availability (HA)
 
 #### Database Configuration
+
 ```yaml
 spring:
   datasource:
@@ -327,6 +350,7 @@ spring:
 ```
 
 #### Health Checks
+
 ```java
 @Component
 public class CustomHealthIndicator implements HealthIndicator {
@@ -354,6 +378,7 @@ public class CustomHealthIndicator implements HealthIndicator {
 ```
 
 #### Graceful Shutdown
+
 ```yaml
 server:
   shutdown: graceful
@@ -366,12 +391,14 @@ spring:
 ### 6. Scaling Strategy
 
 #### Horizontal Scaling
+
 - Stateless service design
 - Externalized session management (Redis)
 - Distributed caching
 - Load balancing ready
 
 #### Resource Configuration
+
 ```yaml
 # Kubernetes deployment
 apiVersion: apps/v1
@@ -394,6 +421,7 @@ spec:
 ```
 
 #### Auto-scaling
+
 ```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -424,6 +452,7 @@ spec:
 ### 7. Circuit Breakers and Resilience
 
 #### Resilience4j Configuration
+
 ```java
 @Configuration
 public class ResilienceConfig {
@@ -450,6 +479,7 @@ public class ResilienceConfig {
 ```
 
 #### Usage Example
+
 ```java
 @Service
 public class ExternalPaymentService {
@@ -472,6 +502,7 @@ public class ExternalPaymentService {
 ```
 
 #### Bulkhead Pattern
+
 ```java
 @Configuration
 public class BulkheadConfig {
@@ -490,6 +521,7 @@ public class BulkheadConfig {
 ### 8. Automated Testing
 
 #### Unit Tests
+
 ```java
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
@@ -526,6 +558,7 @@ class OrderServiceTest {
 ```
 
 #### Integration Tests
+
 ```java
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Testcontainers
@@ -563,6 +596,7 @@ class OrderIntegrationTest {
 ```
 
 #### Contract Tests
+
 ```java
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestDocs
@@ -592,6 +626,7 @@ class OrderApiContractTest {
 ```
 
 #### Performance Tests
+
 ```java
 @SpringBootTest
 class OrderPerformanceTest {
@@ -610,6 +645,7 @@ class OrderPerformanceTest {
 ### 9. Deployment
 
 #### Docker Configuration
+
 ```dockerfile
 # Dockerfile
 FROM eclipse-temurin:25-jdk-alpine AS builder
@@ -640,6 +676,7 @@ ENTRYPOINT ["java", \
 ```
 
 #### Kubernetes Deployment
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -704,6 +741,7 @@ spec:
 ```
 
 #### CI/CD Pipeline (GitHub Actions)
+
 ```yaml
 name: CI/CD Pipeline
 
@@ -804,6 +842,7 @@ jobs:
 ### 10. Security
 
 #### Security Configuration
+
 ```java
 @Configuration
 @EnableWebSecurity
@@ -836,6 +875,7 @@ public class SecurityConfig {
 ```
 
 #### OWASP Dependency Check
+
 ```gradle
 // build.gradle
 plugins {
@@ -852,6 +892,7 @@ dependencyCheck {
 ```
 
 #### Security Tests
+
 ```java
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -888,6 +929,7 @@ class SecurityTest {
 ## Observability Dashboard
 
 ### Metrics to Monitor
+
 1. **Application Metrics**
    - Request rate, latency percentiles (p50, p95, p99)
    - Error rate by endpoint
@@ -907,6 +949,7 @@ class SecurityTest {
    - Pod restart count
 
 ### Alerting Rules
+
 ```yaml
 # alerts.yml
 groups:
@@ -929,6 +972,7 @@ groups:
 ## Performance Optimization
 
 ### JVM Tuning
+
 ```bash
 JAVA_OPTS="-XX:+UseZGC \
   -XX:+UseContainerSupport \
@@ -940,12 +984,14 @@ JAVA_OPTS="-XX:+UseZGC \
 ```
 
 ### Database Optimization
+
 - Connection pooling (HikariCP)
 - Query optimization with indexes
 - Read replicas for scaling reads
 - Database-level caching
 
 ### Virtual Threads (Java 21+)
+
 ```java
 @Configuration
 public class AsyncConfig {

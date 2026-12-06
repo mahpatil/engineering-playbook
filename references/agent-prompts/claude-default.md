@@ -21,6 +21,7 @@ A full-stack e-commerce demonstration featuring microservices (Java 21/Spring) a
 ## Technology Stack
 
 ### Stack & Technology
+
 - **API Gateway**: Native API Gateway for rate limiting at the edge, request routing, or API composition patterns
 - **Backend**: Latest Java LTS (25+), Spring Boot 4.0+, Gradle (multi-module monorepo)
 - **Frontend**: React with TypeScript, Vite
@@ -38,6 +39,7 @@ A full-stack e-commerce demonstration featuring microservices (Java 21/Spring) a
 
 
 ### Architecture Patterns
+
 1. **Hexagonal Architecture**: Ports and adapters for clean separation
 2. **Event-Driven Architecture**: Asynchronous communication where appropriate, with dead-letter queue handling, schema registry (Avros schemas)
 3. **Team Autonomy** - Organize teams and services around business domains; enable independent deployment and ownership (Conway's Law)
@@ -48,17 +50,18 @@ A full-stack e-commerce demonstration featuring microservices (Java 21/Spring) a
 8. **Statelessness** - Services should be stateless to enable horizontal scaling and cloud portability; externalize all state to persistent stores
 
 ### Deployment
+
 - Follow **trunk based development**, main/master is protected and is what is deployed
 - Generate manifests for **local kubernetes** (viz kind) deployment
 - Use **terraform** for setting up common resources on the **target cloud** (but not for application deployment and config)
-- **GitHub actions** for deployment of applications and configuration to the target cloud 
+- **GitHub actions** for deployment of applications and configuration to the target cloud
 - **Modularize build and deployment workflows**, create separate files and orchestrate as required (avoid large monolithic build pipelines)
 - **Environments** Assume two environments Non production and production, both deployed across separate cloud projects
 - **Promotion to prod** can only happen after successful non production deployments
 - Generate **versioned immutable artefact** after every build
 - Automate **release notes** creation
 - **Testing** is fully automated and includes security scanning, unit, integration, contract and integration testing; follow pyramid test strategy
- 
+
 ### Tools
 
 | Tools | Capabilities | Details |
@@ -76,18 +79,18 @@ A full-stack e-commerce demonstration featuring microservices (Java 21/Spring) a
 | Integration testing | Cucumber, Testcontainers  | BDD Style tests for integration tests  and test containers to manage services|
 | Performance testing | Grafana K6    |  Use K6 for load and performance testing of critical flows  |
 
-2. Comprehensive Observability
+1. Comprehensive Observability
 OpenTelemetry integration for unified traces, metrics, logs
 Structured logging with key-value pairs (line 201-206)
 Custom business metrics instrumentation
 Prometheus alerting rules included
 
-3. Resilience Patterns
+2. Resilience Patterns
 Resilience4j with circuit breaker, retry, bulkhead, and time limiter
 Fallback methods demonstrated
 Graceful shutdown configured
 
-4. Testing Strategy
+3. Testing Strategy
 
 Multi-layer testing: unit, integration, contract, performance
 Testcontainers for realistic integration tests
@@ -100,7 +103,7 @@ CSP headers configured
 Missing Service Mesh / mTLS
 ServiceMesh/mTLS for service-to-service security
 
-6. Kubernetes-Native
+1. Kubernetes-Native
 
 Health probes (liveness/readiness) configured
 HPA with CPU/memory scaling
@@ -115,14 +118,16 @@ No multi-tenancy patterns
 No OpenAPI/Swagger specification
 Contract tests use Spring REST Docs but no API-first design discussion
 
-2. Cache Invalidation Across Instances
+1. Cache Invalidation Across Instances
 
 Redis caching shown but no pub/sub for cache invalidation
 No cache-aside vs. write-through strategy discussion
 
 ## Project Structure
+
 ### Overall
-```
+
+```text
 .github                  # GitHub build & deployment workflows 
 
 services/               # Microservices
@@ -141,7 +146,8 @@ infra/                  # Infrastructure as Code
 ```
 
 ### Java services
-```
+
+```text
 src/main/java/
 ├── domain/             # Core business logic (no framework dependencies)
 │   ├── model/          # Entities, Value Objects, Aggregates
@@ -165,6 +171,7 @@ src/main/java/
 ## Code Style & Guidelines
 
 ### Java/Spring Services
+
 - Use Java 21 features (records, sealed classes, pattern matching)
 - Follow Spring Boot best practices: constructor injection, immutable configurations
 - Store properties in `src/main/resources/application.yml` (environment-specific: `application-local.yml`, `application-<provider>.yml`)
@@ -172,6 +179,7 @@ src/main/java/
 - Use `./gradlew` (checked-in wrapper) for all Gradle tasks
 
 ### Frontend (React/TypeScript)
+
 - Enforce strict TypeScript (no `any` types)
 - Use React hooks; avoid class components
 - Place API clients in `src/api/` directory
@@ -180,18 +188,21 @@ src/main/java/
 
 
 ### Configuration & Secrets
+
 - Use environment variables for all runtime configuration
 - YAML format for K8s and application configs
 - Secrets in `.env` files (`.gitignore` them)
 - Keep Dockerfiles and docker-compose.yml minimal and production-ready
 
 ## Testing
+
 - **Before committing**: `./gradlew test` (services), `npm test` (frontend)
 - **Write tests** for API endpoints and business logic
 - **Integration tests** for service-to-service communication
 - Avoid mocking external services unless testing error handling
 
 ## CI/CD & Deployment
+
 - **GitHub Actions**: Workflows in `.github/workflows/`
   - `ci.yml`: Runs backend tests and frontend lint/build on every PR/push.
   - `deploy.yml`: Deploys to managed cloud runtime (e.g., Cloud Run) on push to `main`.
@@ -209,12 +220,14 @@ src/main/java/
   4. Deploy frontend and update auth-service with the final frontend URL.
 
 ## Git Workflow
+
 - **Commit messages**: Use conventional format (`feat:`, `fix:`, `refactor:`, `docs:`)
 - **Branching**: Create feature branches from `main` (`git checkout -b feature/description`)
 - **Merging**: Prefer squash commits for clean history
 - **Inclusion**: Always include tests and docs with code changes
 
 ## Important Notes & Gotchas
+
 - **Java 21 required**: Verify with `java -version`; failing builds usually indicate version mismatch
 - **Gradle permissions**: If `./gradlew` fails, run `chmod +x gradlew` in the service directory
 - **JWT validation**: Auth-service signs tokens; downstream services validate via `jwt-common` library
@@ -223,6 +236,7 @@ src/main/java/
 - **Kind cluster**: Use `skaffold dev` for auto-sync or manually run `kubectl apply` after Docker builds
 
 ## Recommended Development Workflow
+
 1. **Explore**: Ask Claude to read relevant service code or architecture
 2. **Plan**: Describe the feature before implementing
 3. **Implement**: Write code, run tests, verify locally
@@ -251,6 +265,7 @@ src/main/java/
 ## Conclusion
 
 This architecture provides a solid foundation for building production-ready, cloud-native microservices with:
+
 - Clean domain-driven design
 - Comprehensive observability
 - High availability and scalability

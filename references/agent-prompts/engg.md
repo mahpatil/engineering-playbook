@@ -1,4 +1,8 @@
-1. Service Mesh & Network Security
+# Engineering Reference
+
+Topic checklist for platform and backend engineering, with Kubernetes examples.
+
+## 1. Service Mesh & Network Security
 
 - Service mesh selection (Istio, Linkerd, Cilium)
 - mTLS configuration for zero-trust networking
@@ -6,7 +10,8 @@
 - Service-to-service authentication policies
 - Ingress/egress gateway configuration
 - Network observability (Kiali, service graphs)
-2. API Gateway & Edge Services
+
+## 2. API Gateway & Edge Services
 
 - API Gateway pattern (Spring Cloud Gateway, Kong, Ambassador)
 - Rate limiting and throttling at edge
@@ -15,7 +20,8 @@
 - Authentication/authorization at gateway
 - API versioning strategy
 - OpenAPI/Swagger specification and contract-first design
-3. Secrets Management
+
+## 3. Secrets Management
 
 - HashiCorp Vault integration
 - Kubernetes External Secrets Operator
@@ -24,7 +30,8 @@
 - Dynamic database credentials
 - PKI and certificate management
 - Environment-specific secret injection
-4. GitOps & Deployment Strategies
+
+## 4. GitOps & Deployment Strategies
 
 - ArgoCD or Flux configuration
 - Application-of-apps pattern
@@ -34,7 +41,8 @@
 - Feature flags integration (LaunchDarkly, Unleash, Flagsmith)
 - Rollback strategies and automated rollback triggers
 - Deployment manifests in separate repo (config repo pattern)
-5. Event-Driven Infrastructure
+
+## 5. Event-Driven Infrastructure
 
 - Message broker selection (Kafka, RabbitMQ, cloud-native options)
 - Schema registry and evolution (Avro, Protobuf, JSON Schema)
@@ -44,7 +52,8 @@
 - Saga pattern for distributed transactions
 - Outbox pattern for reliable event publishing
 - Consumer group management and partition strategies
-6. Disaster Recovery & Business Continuity
+
+## 6. Disaster Recovery & Business Continuity
 
 - RTO/RPO requirements definition
 - Backup and restore strategies
@@ -54,7 +63,8 @@
 - Runbook documentation
 - Disaster recovery testing schedule
 - Data sovereignty and compliance
-7. Chaos Engineering
+
+## 7. Chaos Engineering
 
 - Chaos Monkey / Litmus Chaos / Chaos Mesh integration
 - Failure injection scenarios
@@ -62,9 +72,12 @@
 - Steady-state hypothesis definition
 - Blast radius control
 - Chaos testing in CI/CD pipelines
-8. Advanced Kubernetes Configurations
 
-# PodDisruptionBudget
+## 8. Advanced Kubernetes Configurations
+
+### PodDisruptionBudget
+
+```yaml
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
@@ -74,8 +87,11 @@ spec:
   selector:
     matchLabels:
       app: order-service
+```
 
-# NetworkPolicy
+### NetworkPolicy
+
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -103,8 +119,11 @@ spec:
       ports:
         - protocol: TCP
           port: 5432
+```
 
-# Topology spread for zone awareness
+### Topology spread for zone awareness
+
+```yaml
 topologySpreadConstraints:
   - maxSkew: 1
     topologyKey: topology.kubernetes.io/zone
@@ -112,7 +131,9 @@ topologySpreadConstraints:
     labelSelector:
       matchLabels:
         app: order-service
-9. Database High Availability
+```
+
+## 9. Database High Availability
 
 - Primary/replica configuration
 - Connection failover with PgBouncer or ProxySQL
@@ -121,7 +142,8 @@ topologySpreadConstraints:
 - Connection pool sizing for replicas
 - Synchronous vs asynchronous replication trade-offs
 - Point-in-time recovery configuration
-10. Multi-Tenancy Patterns
+
+## 10. Multi-Tenancy Patterns
 
 - Tenant isolation strategies (database-per-tenant, schema-per-tenant, row-level)
 - Tenant context propagation
@@ -129,7 +151,8 @@ topologySpreadConstraints:
 - Resource quotas per tenant
 - Noisy neighbor prevention
 - Tenant onboarding/offboarding automation
-11. Cost Optimization
+
+## 11. Cost Optimization
 
 - Resource right-sizing based on metrics
 - Spot/preemptible instance usage
@@ -138,7 +161,8 @@ topologySpreadConstraints:
 - Cost allocation and chargeback tagging
 - Reserved capacity planning
 - FinOps practices and tooling (Kubecost, CloudHealth)
-12. Platform Observability
+
+## 12. Platform Observability
 
 - Distributed tracing across async boundaries
 - Trace context propagation in messages
@@ -147,7 +171,8 @@ topologySpreadConstraints:
 - Log aggregation architecture (ELK, Loki)
 - Dashboard-as-code (Grafana provisioning)
 - On-call runbooks linked to alerts
-13. Developer Experience
+
+## 13. Developer Experience
 
 - Local development with Tilt, Skaffold, or DevSpace
 - Inner loop optimization
@@ -156,7 +181,8 @@ topologySpreadConstraints:
 - Developer portal (Backstage)
 - Self-service infrastructure provisioning
 - Golden path templates
-14. Compliance & Governance
+
+## 14. Compliance & Governance
 
 - Policy-as-code (OPA/Gatekeeper, Kyverno)
 - Image signing and verification (Cosign, Notary)
@@ -165,18 +191,19 @@ topologySpreadConstraints:
 - Data classification and handling
 - Compliance scanning automation
 - Change management process
-15. Configuration Management
+
+## 15. Configuration Management
 
 - ConfigMaps vs external configuration (Spring Cloud Config, Consul)
 - Environment-specific configuration
 - Configuration drift detection
 - Immutable configuration patterns
 - Runtime configuration reloading
-Updated Best Practices Checklist
-Add these to the existing checklist:
 
+## Best Practices Checklist
 
 ### Platform-Level
+
 - [ ] Service mesh deployed with mTLS enabled
 - [ ] API Gateway configured with rate limiting
 - [ ] Secrets managed externally (Vault/cloud provider)
@@ -185,13 +212,15 @@ Add these to the existing checklist:
 - [ ] NetworkPolicy restricting pod traffic
 - [ ] Topology spread constraints for zone HA
 
-### Event Infrastructure  
+### Event Infrastructure
+
 - [ ] Message broker deployed and configured
 - [ ] Schema registry for event contracts
 - [ ] Dead-letter queues configured
 - [ ] Idempotent consumers implemented
 
 ### Operational Readiness
+
 - [ ] Disaster recovery plan documented and tested
 - [ ] Chaos experiments defined and scheduled
 - [ ] SLIs/SLOs defined with error budgets
@@ -199,6 +228,7 @@ Add these to the existing checklist:
 - [ ] Cost monitoring and alerts configured
 
 ### Compliance
+
 - [ ] Policy enforcement via OPA/Kyverno
 - [ ] Container images signed and verified
 - [ ] SBOM generated for supply chain security
