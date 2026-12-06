@@ -32,6 +32,7 @@ This is a living engineering reference for architects, engineers, platform teams
 | Design APIs, data, integrations, or networks | [Detailed standards](./standards/detailed/) |
 | Set up an AI-assisted workstation | [Developer tools](./tools/tools.md) |
 | Build reusable agent workflows | [Agent catalog](./agents/README.md) |
+| Write code with an agent, or review agent-written code | [Coding standards for agents](./references/README.md) |
 | Learn the concepts step by step | [Training path](./training/README.md) |
 
 ## ✨ What You’ll Find
