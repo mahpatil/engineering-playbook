@@ -1,9 +1,10 @@
 <!-- Inspired by: https://www.humanlayer.dev/blog/writing-a-good-claude-md -->
 # Purpose
+
 <Define the what: purpose of the project and function of the different parts of the project>
 
 
-# Architecture
+## Architecture
 <!-- Define how to build this map of the codebase
 
 ## Tech stack
@@ -39,11 +40,11 @@ HOW: tell Claude how it should work on the project. For example, do you use bun 
 
 No rocket science. Root of the project should always have (1) Claude.md; (2) Spec.md; (3) Styleguide.md; (4) Compact.md.
 
-# Code style
+## Code style
 - Use ES modules (import/export) syntax, not CommonJS (require)
 - Destructure imports when possible (eg. import { foo } from 'bar')
 
-# Workflow
+## Workflow
 - Be sure to typecheck when you’re done making a series of code changes
 - Prefer running single tests, and not the whole test suite, for performance
 

@@ -7,6 +7,7 @@ Standards for platform-level infrastructure and cross-cutting concerns.
 ## Service Mesh & Network Security
 
 ### Service Mesh Selection
+
 | Option | Use Case | Considerations |
 |--------|----------|----------------|
 | Istio | Full-featured, enterprise | Higher resource overhead |
@@ -14,12 +15,15 @@ Standards for platform-level infrastructure and cross-cutting concerns.
 | Cilium | eBPF-based, high performance | Requires Linux kernel 4.9+ |
 
 ### mTLS Configuration
+
 All service-to-service communication must use mutual TLS:
+
 - Automatic certificate rotation
 - Service identity verification
 - Encrypted traffic in transit
 
 ### Traffic Management
+
 ```yaml
 apiVersion: networking.istio.io/v1alpha3
 kind: VirtualService
@@ -49,6 +53,7 @@ spec:
 ## API Gateway
 
 ### Responsibilities
+
 - Rate limiting and throttling at edge
 - Request/response transformation
 - Authentication/authorization
@@ -57,6 +62,7 @@ spec:
 - API versioning
 
 ### Configuration Example
+
 ```yaml
 # Spring Cloud Gateway configuration
 spring:
@@ -79,6 +85,7 @@ spring:
 ```
 
 ### API Versioning Strategy
+
 - URL path versioning: `/api/v1/orders`, `/api/v2/orders`
 - Support N-1 versions minimum during transitions
 - Deprecation notices 90 days before removal
@@ -89,7 +96,9 @@ spring:
 ## Kubernetes Configuration
 
 ### PodDisruptionBudget
+
 Ensure availability during voluntary disruptions:
+
 ```yaml
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -103,7 +112,9 @@ spec:
 ```
 
 ### NetworkPolicy
+
 Restrict pod-to-pod communication:
+
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -145,7 +156,9 @@ spec:
 ```
 
 ### Topology Spread Constraints
+
 Ensure zone-aware scheduling:
+
 ```yaml
 spec:
   topologySpreadConstraints:
@@ -158,6 +171,7 @@ spec:
 ```
 
 ### Resource Configuration
+
 ```yaml
 resources:
   requests:
@@ -169,6 +183,7 @@ resources:
 ```
 
 ### Health Probes
+
 ```yaml
 livenessProbe:
   httpGet:
@@ -200,6 +215,7 @@ startupProbe:
 ## Event Infrastructure
 
 ### Message Broker Selection
+
 | Broker | Use Case | Considerations |
 |--------|----------|----------------|
 | Kafka | High throughput, event streaming | Complex operations, higher overhead |
@@ -207,12 +223,14 @@ startupProbe:
 | RabbitMQ | Traditional messaging, routing | Lower throughput than Kafka |
 
 ### Schema Registry
+
 - Use Avro or Protobuf for schema definition
 - Schema evolution with backward/forward compatibility
 - Central registry for all event schemas
 - Automated compatibility checking in CI/CD
 
 ### Dead Letter Queue Configuration
+
 ```yaml
 # GCP Pub/Sub
 deadLetterPolicy:
@@ -230,6 +248,7 @@ spring:
 ```
 
 ### Idempotency
+
 - Include unique event ID in all messages
 - Store processed event IDs with TTL
 - Use idempotency keys for write operations
@@ -239,11 +258,13 @@ spring:
 ## Database High Availability
 
 ### Primary/Replica Configuration
+
 - Synchronous replication for critical data
 - Asynchronous replication for read scaling
 - Automatic failover with health checks
 
 ### Connection Pooling
+
 ```yaml
 spring:
   datasource:
@@ -256,6 +277,7 @@ spring:
 ```
 
 ### Read Replica Routing
+
 ```java
 @Configuration
 public class DataSourceConfig {
@@ -280,6 +302,7 @@ public class DataSourceConfig {
 ## Multi-Tenancy Patterns
 
 ### Isolation Strategies
+
 | Strategy | Isolation | Complexity | Cost |
 |----------|-----------|------------|------|
 | Database per tenant | Highest | High | High |
@@ -287,6 +310,7 @@ public class DataSourceConfig {
 | Row-level (tenant_id) | Low | Low | Low |
 
 ### Tenant Context Propagation
+
 ```java
 @Component
 public class TenantFilter extends OncePerRequestFilter {
@@ -305,6 +329,7 @@ public class TenantFilter extends OncePerRequestFilter {
 ```
 
 ### Resource Quotas
+
 - CPU/memory limits per tenant
 - Rate limiting per tenant
 - Storage quotas
@@ -315,6 +340,7 @@ public class TenantFilter extends OncePerRequestFilter {
 ## Disaster Recovery
 
 ### RTO/RPO Requirements
+
 | Tier | RTO | RPO | Example Services |
 |------|-----|-----|------------------|
 | Critical | < 1 hour | < 5 min | Payment, Auth |
@@ -322,12 +348,14 @@ public class TenantFilter extends OncePerRequestFilter {
 | Standard | < 24 hours | < 4 hours | Reporting, Analytics |
 
 ### Backup Strategy
+
 - Automated daily backups with retention policy
 - Cross-region replication for critical data
 - Regular restore testing (monthly minimum)
 - Point-in-time recovery capability
 
 ### Runbook Requirements
+
 - Document all recovery procedures
 - Include contact escalation paths
 - Test runbooks quarterly
@@ -338,6 +366,7 @@ public class TenantFilter extends OncePerRequestFilter {
 ## Chaos Engineering
 
 ### Failure Scenarios to Test
+
 - Pod failures and restarts
 - Network partitions between services
 - Database connection failures
@@ -346,6 +375,7 @@ public class TenantFilter extends OncePerRequestFilter {
 - Zone/region failures
 
 ### Tools
+
 | Tool | Platform | Use Case |
 |------|----------|----------|
 | Chaos Monkey | Kubernetes | Random pod termination |
@@ -354,6 +384,7 @@ public class TenantFilter extends OncePerRequestFilter {
 | Gremlin | Multi-platform | Enterprise chaos platform |
 
 ### Game Day Schedule
+
 - Monthly chaos experiments in non-production
 - Quarterly production chaos (controlled)
 - Post-incident chaos validation
@@ -363,6 +394,7 @@ public class TenantFilter extends OncePerRequestFilter {
 ## Configuration Management
 
 ### ConfigMaps vs External Configuration
+
 | Approach | Use When | Avoid When |
 |----------|----------|------------|
 | ConfigMaps | Static config, K8s native | Frequent changes, secrets |
@@ -370,6 +402,7 @@ public class TenantFilter extends OncePerRequestFilter {
 | Consul | Service discovery + config | Overkill for small systems |
 
 ### Environment-Specific Configuration
+
 ```yaml
 # application.yml (base)
 spring:
@@ -388,6 +421,7 @@ spring:
 ```
 
 ### Immutable Configuration
+
 - Configuration changes trigger new deployments
 - No runtime configuration mutation
 - Version control all configuration

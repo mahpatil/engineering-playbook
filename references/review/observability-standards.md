@@ -19,6 +19,7 @@ All three must be correlated via trace ID.
 ## OpenTelemetry Integration
 
 ### Dependencies
+
 ```gradle
 implementation platform("io.opentelemetry:opentelemetry-bom:1.34.1")
 implementation 'io.opentelemetry:opentelemetry-api'
@@ -26,6 +27,7 @@ implementation 'io.opentelemetry.instrumentation:opentelemetry-spring-boot-start
 ```
 
 ### Configuration
+
 ```yaml
 management:
   otlp:
@@ -47,6 +49,7 @@ management:
 ```
 
 ### Custom Instrumentation
+
 ```java
 @Service
 public class OrderService {
@@ -107,6 +110,7 @@ public class OrderService {
 ## Structured Logging
 
 ### Format
+
 All logs must be structured JSON with consistent fields:
 
 ```java
@@ -129,6 +133,7 @@ public class OrderProcessor {
 ```
 
 ### Required Fields
+
 | Field | Description | Example |
 |-------|-------------|---------|
 | timestamp | ISO 8601 format | 2024-01-15T10:30:00Z |
@@ -139,6 +144,7 @@ public class OrderProcessor {
 | message | Human-readable message | Processing order |
 
 ### Log Levels
+
 | Level | Use For |
 |-------|---------|
 | ERROR | Failures requiring immediate attention |
@@ -147,6 +153,7 @@ public class OrderProcessor {
 | DEBUG | Development troubleshooting |
 
 ### Logback Configuration
+
 ```xml
 <configuration>
   <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
@@ -167,6 +174,7 @@ public class OrderProcessor {
 ## Metrics
 
 ### Metric Types
+
 | Type | Use For | Example |
 |------|---------|---------|
 | Counter | Cumulative totals | requests_total |
@@ -174,6 +182,7 @@ public class OrderProcessor {
 | Histogram | Distributions | request_duration_seconds |
 
 ### Required Metrics
+
 ```yaml
 # Application Metrics (auto-instrumented)
 http_server_requests_seconds_count  # Request count
@@ -193,6 +202,7 @@ payment_attempts_total{result="success|failed|timeout"}
 ```
 
 ### Prometheus Configuration
+
 ```yaml
 management:
   endpoints:
@@ -213,6 +223,7 @@ management:
 ## SLI/SLO Definition
 
 ### Service Level Indicators (SLIs)
+
 ```yaml
 # Availability SLI
 sum(rate(http_server_requests_seconds_count{status!~"5.."}[5m]))
@@ -226,6 +237,7 @@ histogram_quantile(0.99,
 ```
 
 ### Service Level Objectives (SLOs)
+
 | Service | Availability | Latency (p99) | Error Rate |
 |---------|--------------|---------------|------------|
 | API Gateway | 99.9% | < 100ms | < 0.1% |
@@ -233,7 +245,8 @@ histogram_quantile(0.99,
 | Catalog Service | 99.5% | < 200ms | < 1% |
 
 ### Error Budget
-```
+
+```text
 Error Budget = 1 - SLO
 Monthly Budget = Error Budget × Minutes in Month
 
@@ -247,6 +260,7 @@ Monthly Budget = 0.005 × 43,200 = 216 minutes of downtime
 ## Alerting
 
 ### Alert Rules
+
 ```yaml
 groups:
   - name: order-service
@@ -300,6 +314,7 @@ groups:
 ```
 
 ### Alert Severity
+
 | Severity | Response Time | Action |
 |----------|--------------|--------|
 | Critical | < 15 min | Page on-call immediately |
@@ -311,6 +326,7 @@ groups:
 ## Dashboards
 
 ### Required Dashboards
+
 1. **Service Overview**
    - Request rate
    - Error rate
@@ -334,6 +350,7 @@ groups:
    - Network I/O
 
 ### Dashboard as Code
+
 ```yaml
 # Grafana dashboard provisioning
 apiVersion: 1
@@ -350,11 +367,14 @@ providers:
 ## Distributed Tracing
 
 ### Trace Context Propagation
+
 Automatically propagated via OpenTelemetry:
+
 - HTTP headers: `traceparent`, `tracestate`
 - Message headers for async communication
 
 ### Manual Span Creation
+
 ```java
 public void processPayment(Payment payment) {
     Span span = tracer.spanBuilder("processPayment")
@@ -377,6 +397,7 @@ public void processPayment(Payment payment) {
 ```
 
 ### Async Trace Propagation
+
 ```java
 // Propagate context to async operations
 Context context = Context.current();
@@ -401,6 +422,7 @@ public ProducerFactory<String, Object> producerFactory() {
 ## Health Checks
 
 ### Spring Boot Actuator
+
 ```java
 @Component
 public class DatabaseHealthIndicator implements HealthIndicator {
@@ -426,6 +448,7 @@ public class DatabaseHealthIndicator implements HealthIndicator {
 ```
 
 ### Kubernetes Probes
+
 ```yaml
 livenessProbe:
   httpGet:
@@ -447,7 +470,9 @@ readinessProbe:
 ## Runbooks
 
 ### Runbook Requirements
+
 Every alert must link to a runbook containing:
+
 1. Alert meaning and impact
 2. Diagnostic steps
 3. Remediation procedures
@@ -455,6 +480,7 @@ Every alert must link to a runbook containing:
 5. Post-incident actions
 
 ### Example Runbook Template
+
 ```markdown
 # High Error Rate
 
