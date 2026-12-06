@@ -9,11 +9,12 @@ For the compact, always-loaded agent instructions (per stack), see [`../standard
 When rules conflict, the higher item wins:
 
 1. Safety and security rules
-2. Language-specific standard (`coding-standards/03`–`06`)
-3. General coding standards (`coding-standards/01`)
-4. Personal style
+2. AI agent standards (`coding-standards/02`) — authority, trust and evaluation rules
+3. Language-specific standard (`coding-standards/03`–`07`)
+4. General coding standards (`coding-standards/01`)
+5. Personal style
 
-Language files may tighten the general limits, never loosen them.
+Language files may tighten the general limits, never loosen them. The agent standards outrank language files because they govern authority: a language rule never justifies giving a model, a tool or retrieved content more authority than `02` allows.
 
 ## Coding standards
 
@@ -27,6 +28,7 @@ Language files may tighten the general limits, never loosen them.
 | [04-java.md](./coding-standards/04-java.md) | Java |
 | [05-rust.md](./coding-standards/05-rust.md) | Rust |
 | [06-typescript.md](./coding-standards/06-typescript.md) | TypeScript |
+| [07-go.md](./coding-standards/07-go.md) | Go |
 
 **Loading guidance for agents:** read `01` and `02` first, then the language file for the stack in use. Open the others only when a task crosses into them.
 
