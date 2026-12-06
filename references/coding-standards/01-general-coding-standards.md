@@ -2,7 +2,7 @@
 
 Language-agnostic rules. Language files (Python, Java, Rust, TypeScript) extend these and may tighten, never loosen, the limits below. Agent-specific rules live in `02-ai-agent-standards.md`.
 
-**Precedence:** safety and security rules > language file > this file > personal style.
+**Precedence:** safety and security rules > AI agent standards (`02`) > language file > this file > personal style.
 
 ---
 
