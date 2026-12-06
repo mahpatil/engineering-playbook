@@ -2,6 +2,8 @@
 
 For building agents and LLM-backed systems with any popular framework (LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, Semantic Kernel, provider SDKs, and similar). Read together with `01-general-coding-standards.md`, which sets the complexity, file-size and folder rules that also apply here.
 
+**Precedence:** safety and security rules > this file > language file > general coding standards (`01`) > personal style. Where a language rule and an authority rule in this file conflict, this file wins.
+
 **Core idea:** the model proposes, trusted code decides. Anything with authority lives in deterministic code, not in a prompt.
 
 ---
