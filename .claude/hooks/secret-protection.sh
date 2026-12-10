@@ -44,14 +44,14 @@ LOWER_TARGET=$(echo "$TARGET" | tr '[:upper:]' '[:lower:]')
 
 # Secret file patterns to block
 SECRET_PATTERNS=(
-  "\.env$" "\.env\." "\.env\.local" "\.env\.prod" "\.env\.dev" "\.env\.test"
+  "\.env([^a-z0-9_]|$)" "\.env\." "\.env\.local" "\.env\.prod" "\.env\.dev" "\.env\.test"
   "id_rsa" "id_ed25519" "id_dsa" "id_ecdsa"
-  "\.pem$" "\.key$" "\.p12$" "\.pfx$" "\.jks$" "\.keystore$" "\.crt$"
+  "\.pem([^a-z0-9_]|$)" "\.key([^a-z0-9_]|$)" "\.p12([^a-z0-9_]|$)" "\.pfx([^a-z0-9_]|$)" "\.jks([^a-z0-9_]|$)" "\.keystore([^a-z0-9_]|$)" "\.crt([^a-z0-9_]|$)"
   "credentials\.json" "credentials\.yaml" "credentials\.yml"
   "service.account" "serviceaccountkey"
   "secrets\.yaml" "secrets\.yml"
-  "aws-credentials" "\.netrc$" "htpasswd"
-  "\.npmrc$" "\.pypirc$"
+  "aws-credentials" "\.netrc([^a-z0-9_]|$)" "htpasswd"
+  "\.npmrc([^a-z0-9_]|$)" "\.pypirc([^a-z0-9_]|$)"
 )
 
 for pattern in "${SECRET_PATTERNS[@]}"; do
